@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "Overleaf Resume Sync",
+  "version": "1.0.0",
+  "description": "Sync your Overleaf LaTeX resume to GitHub with one click",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://www.overleaf.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Sync Resume to GitHub"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.overleaf.com/project/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "48": "icons/icon48.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["setup.html", "setup.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

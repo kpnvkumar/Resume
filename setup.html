@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Overleaf Resume Sync - Setup Guide</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
+      color: #1f2937;
+      background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 48px;
+      background: white;
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .logo {
+      width: 64px;
+      height: 64px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 16px;
+      margin: 0 auto 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      color: white;
+    }
+
+    h1 {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      font-size: 18px;
+      color: #6b7280;
+      margin-bottom: 32px;
+    }
+
+    .step {
+      background: white;
+      border-radius: 12px;
+      padding: 32px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+      transition: transform 0.2s ease;
+    }
+
+    .step:hover {
+      transform: translateY(-2px);
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .step-number {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      margin-right: 16px;
+    }
+
+    .step-title {
+      font-size: 20px;
+      font-weight: 600;
+      color: #1f2937;
+    }
+
+    .step-content {
+      margin-left: 56px;
+    }
+
+    .code-block {
+      background: #1f2937;
+      color: #f9fafb;
+      padding: 20px;
+      border-radius: 8px;
+      font-family: 'Monaco', 'Consolas', monospace;
+      font-size: 14px;
+      margin: 16px 0;
+      overflow-x: auto;
+      position: relative;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: #374151;
+      border: none;
+      color: #9ca3af;
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      background: #4b5563;
+      color: #f9fafb;
+    }
+
+    .file-structure {
+      background: #f8fafc;
+      border: 2px dashed #cbd5e1;
+      border-radius: 8px;
+      padding: 20px;
+      margin: 16px 0;
+      font-family: monospace;
+      font-size: 14px;
+    }
+
+    .warning {
+      background: #fef3c7;
+      border-left: 4px solid #f59e0b;
+      padding: 16px;
+      border-radius: 8px;
+      margin: 16px 0;
+    }
+
+    .warning-title {
+      font-weight: 600;
+      color: #92400e;
+      margin-bottom: 8px;
+    }
+
+    .info {
+      background: #dbeafe;
+      border-left: 4px solid #3b82f6;
+      padding: 16px;
+      border-radius: 8px;
+      margin: 16px 0;
+    }
+
+    .info-title {
+      font-weight: 600;
+      color: #1d4ed8;
+      margin-bottom: 8px;
+    }
+
+    .download-links {
+      display: flex;
+      gap: 16px;
+      margin: 24px 0;
+    }
+
+    .download-btn {
+      background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+      color: white;
+      text-decoration: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: transform 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .download-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 48px;
+      padding: 24px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    ul {
+      margin-left: 20px;
+      margin-bottom: 16px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    a {
+      color: #3b82f6;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo">📄</div>
+      <h1>Overleaf Resume Sync</h1>
+      <p class="subtitle">Step-by-step guide to deploy the resume sync backend and connect your GitHub</p>
+    </div>
+
+    <!-- STEP 1: Clone Project -->
+    <div class="step">
+      <div class="step-header">
+        <div class="step-number">1</div>
+        <div class="step-title">Clone the Repository</div>
+      </div>
+      <div class="step-content">
+        <p>Start by cloning the official project repository to your local machine:</p>
+        <div class="code-block">
+          <button class="copy-btn">Copy</button>     
+git clone https://github.com/kpnvkumar/Resume.git
+        </div>
+        <p>This will include the backend, extension code, and GitHub Actions workflow already configured.</p>
+      </div>
+    </div>
+
+  <!-- STEP 2: Load Extension in Chrome -->
+  <div class="step">
+    <div class="step-header">
+      <div class="step-number">2</div>
+      <div class="step-title">Install Extension via Chrome Developer Mode</div>
+    </div>
+    <div class="step-content">
+      <p>Once you’ve cloned the repository to your local machine, follow these steps to load the Chrome extension manually:</p>
+      <ol>
+        <li>Open Chrome and go to <code>chrome://extensions/</code></li>
+        <li>In the top-right corner, toggle on <strong>Developer mode</strong></li>
+        <li>Click on the <strong>“Load unpacked”</strong> button</li>
+        <li>Select the <code>extension</code> folder from the cloned repository (not the root folder)</li>
+        <li>The extension should now appear in your Chrome toolbar</li>
+        <li>Optional: Right-click the extension icon and click <strong>“Pin”</strong> to keep it visible</li>
+        <li>You can also assign a shortcut from the <code>chrome://extensions/shortcuts</code> page</li>
+      </ol>
+
+      <div class="info">
+        <div class="info-title">Reminder:</div>
+        <p>The extension relies on the backend server. Ensure it's deployed or running locally when using the extension.</p>
+      </div>
+    </div>
+  </div>
+
+    <!-- STEP 3: Deploy Docker Server -->
+    <div class="step">
+      <div class="step-header">
+        <div class="step-number">3</div>
+        <div class="step-title">Deploy the Backend Server (Docker)</div>
+      </div>
+      <div class="step-content">
+        <p>This project uses a Docker-based backend to sync Overleaf with GitHub. You can deploy it on:</p>
+        <ul>
+          <li><a href="https://render.com" target="_blank">Render</a></li>
+          <li><a href="https://fly.io" target="_blank">Fly.io</a></li>
+          <li>Any Docker-compatible hosting service</li>
+        </ul>
+
+        <p><strong>Required environment variables during deployment:</strong></p>
+        <ul>
+          <li><code>GITHUB_USERNAME</code> – your GitHub username</li>
+          <li><code>GITHUB_REPO</code> – target repository name</li>
+          <li><code>GITHUB_TOKEN</code> – your personal access token (see next step)</li>
+        </ul>
+
+        <div class="info">
+          <div class="info-title">Want to run it locally?</div>
+          <p>You can also test it on your machine:</p>
+          <div class="code-block">
+            <button class="copy-btn">Copy</button><pre>
+docker build -t resume-sync .
+docker run -it --rm -p 5000:5000 \
+  -e GITHUB_USERNAME=your_username \
+  -e GITHUB_REPO=your_repo \
+  -e GITHUB_TOKEN=your_token \
+  resume-sync
+          </pre></div>
+          <p>This will start the server on <code>http://localhost:5000</code>.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 4: GitHub Token Setup -->
+    <div class="step">
+      <div class="step-header">
+        <div class="step-number">4</div>
+        <div class="step-title">Create GitHub Personal Access Token</div>
+      </div>
+      <div class="step-content">
+        <p>This token is used by the backend server to push updates to your GitHub repository.</p>
+        <ol>
+          <li>Go to <a href="https://github.com/settings/tokens" target="_blank">GitHub Developer Settings</a></li>
+          <li>Click <strong>"Generate new token (classic)"</strong> or create a <strong>fine-grained token</strong></li>
+          <li>Set an expiration date if desired</li>
+          <li>Enable the following repo permissions (both read and write):
+            <ul>
+              <li><strong>actions</strong></li>
+              <li><strong>code</strong></li>
+              <li><strong>commit statuses</strong></li>
+            </ul>
+          </li>
+          <li>Copy the token and use it as <code>GITHUB_TOKEN</code> in your deployment</li>
+        </ol>
+        <div class="warning">
+          <strong>Do not share this token</strong>. Keep it secret and safe like a password.
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 5: Enable GitHub Pages -->
+    <div class="step">
+      <div class="step-header">
+        <div class="step-number">5</div>
+        <div class="step-title">Enable GitHub Pages</div>
+      </div>
+      <div class="step-content">
+        <p>Configure GitHub Pages to serve your generated <code>resume.pdf</code> file:</p>
+        <ol>
+          <li>Go to your GitHub repository → <strong>Settings</strong></li>
+          <li>Scroll to the <strong>Pages</strong> section</li>
+          <li>Under <strong>Source</strong>, choose <code>GitHub Actions</code> or root of <code>main</code> branch</li>
+          <li>Save the settings</li>
+          <li>Your resume will be available at:<br>
+            <code>https://your-username.github.io/your-repo-name/resume.pdf</code></li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- STEP 6: Use the Extension -->
+    <div class="step">
+      <div class="step-header">
+        <div class="step-number">6</div>
+        <div class="step-title">Test the Extension</div>
+      </div>
+      <div class="step-content">
+        <p>Once everything is set up, it's time to sync!</p>
+        <ol>
+          <li>Open your Overleaf project in your browser</li>
+          <li>Click the extension icon</li>
+          <li>Click <strong>"Sync Resume to GitHub"</strong></li>
+          <li>Wait for GitHub Actions to build your PDF</li>
+          <li>Open your public resume URL to check the result</li>
+        </ol>
+
+        <div class="info">
+          <div class="info-title">Troubleshooting:</div>
+          <ul>
+            <li>Ensure your backend server is running and reachable</li>
+            <li>Check for GitHub Actions errors in the “Actions” tab</li>
+            <li>Confirm your token is valid and has the correct scopes</li>
+            <li>Use browser console to debug extension errors</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <h3>🎉 All Set!</h3>
+      <p>You're now ready to automate your resume sync from Overleaf to GitHub with a single click!</p>
+      <p>For full project overview, see the <a href="README.md">README</a>.</p>
+    </div>
+  </div>
+
+  <script src="setup.js"></script>
+</body>
+
+</html>
